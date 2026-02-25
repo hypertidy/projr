@@ -1,0 +1,16 @@
+Package: projr
+Title: Comprehensive Interface to the PROJ Library
+Version: 0.0.1
+Authors@R: person("Michael", "Sumner", email = "mdsumner@gmail.com", role = c("aut", "cre"))
+Description: Direct access to the PROJ coordinate transformation library (>= 9.6.0),
+    including coordinate transformation, CRS inspection, decomposition,
+    identification, operation discovery, projection factors, and database queries.
+    Uses cpp11 for bindings to the PROJ C API.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+SystemRequirements: PROJ (>= 9.6.0)
+LinkingTo: cpp11
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3

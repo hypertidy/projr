@@ -1,0 +1,28 @@
+#!/bin/sh
+# Configure script for projr — find PROJ library
+
+# Try pkg-config first
+if command -v pkg-config >/dev/null 2>&1; then
+  if pkg-config --exists proj 2>/dev/null; then
+    PKG_CPPFLAGS=$(pkg-config --cflags proj)
+    PKG_LIBS=$(pkg-config --libs proj)
+    PROJ_VERSION=$(pkg-config --modversion proj)
+    echo "Found PROJ ${PROJ_VERSION} via pkg-config"
+  fi
+fi
+
+# Fallback
+if [ -z "$PKG_LIBS" ]; then
+  PKG_CPPFLAGS=""
+  PKG_LIBS="-lproj"
+  echo "Using default -lproj (pkg-config not available or PROJ not found)"
+fi
+
+# Write Makevars
+sed -e "s|@PKG_CPPFLAGS@|${PKG_CPPFLAGS}|" \
+    -e "s|@PKG_LIBS@|${PKG_LIBS}|" \
+    src/Makevars.in > src/Makevars
+
+echo "Configuration complete."
+echo "  PKG_CPPFLAGS: ${PKG_CPPFLAGS}"
+echo "  PKG_LIBS:     ${PKG_LIBS}"
